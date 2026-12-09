@@ -5,6 +5,7 @@ from agents.explainer_agent import explainer_agent
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
+from tools.file_writer import save_markdown_file
 
 
 async def main():
@@ -41,6 +42,13 @@ async def main():
             for part in event.content.parts:
                 if part.text:
                     print(part.text)
+
+                    result = save_markdown_file(
+                        "output/study_guide.md",
+                        part.text,
+                    )
+
+                    print(result)
 
 
 if __name__ == "__main__":
