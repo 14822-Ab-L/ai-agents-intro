@@ -6,6 +6,7 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from tools.file_writer import save_markdown_file
+from tools.validation import validate_required_sections
 
 
 async def main():
@@ -39,16 +40,31 @@ async def main():
         new_message=message,
     ):
         if event.is_final_response() and event.content:
-            for part in event.content.parts:
-                if part.text:
-                    print(part.text)
+            markdown = "\n".join(
+                part.text
+                for part in event.content.parts
+                if part.text
+            )
 
-                    result = save_markdown_file(
-                        "output/study_guide.md",
-                        part.text,
-                    )
+            print(markdown)
 
-                    print(result)
+            validation = validate_required_sections(markdown)
+
+            if validation["valid"]:
+                print("\nValidation successful!")
+
+                result = save_markdown_file(
+                    "output/study_guide.md",
+                    markdown,
+                )
+
+                print(result)
+            else:
+                print("\nValidation failed!")
+                print("Missing sections:")
+
+                for section in validation["missing_sections"]:
+                    print(f"- {section}")
 
 
 if __name__ == "__main__":

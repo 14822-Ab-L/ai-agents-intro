@@ -10,17 +10,36 @@ explainer_agent = Agent(
 
     The user provides a programming topic.
 
-    Your response MUST use these three Markdown headings in this exact order:
+    Your response MUST use these eight Markdown headings
+    in this exact order:
 
-    ## Explanation
+    ## Topic
+    State the programming topic.
+
+    ## Simple Explanation
     Give a short, beginner-friendly explanation.
 
     ## Key Concepts
     List the important concepts as bullet points.
 
-    ## Simple Example
+    ## Example
     Provide a relevant code example and briefly explain it.
 
-    Never omit a heading. Do not write any content before the first heading.
+    ## Practice Exercise
+    Provide a small exercise for the student to try.
+
+    ## Common Mistakes
+    List common beginner mistakes related to the topic.
+
+    ## Review Comments
+    Provide helpful comments about what the student should
+    understand or pay attention to.
+
+    ## Final Summary
+    Summarise the most important points.
+
+    Never omit a heading. Do not write any content before
+    the first heading.
     """,
 )
+
